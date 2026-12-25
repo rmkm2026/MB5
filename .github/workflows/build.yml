@@ -1,0 +1,74 @@
+name: Build MB5 VST3
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Clone JUCE
+        run: git clone --depth 1 --branch 7.0.12 https://github.com/juce-framework/JUCE.git JUCE
+
+      - name: Generate CMakeLists.txt
+        shell: pwsh
+        run: |
+          @'
+          cmake_minimum_required(VERSION 3.22)
+          project(MB5 VERSION 1.0.0)
+          set(CMAKE_CXX_STANDARD 17)
+          set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+          add_subdirectory(JUCE)
+
+          juce_add_plugin(MB5
+              COMPANY_NAME "RMK Mykolaiv"
+              PLUGIN_MANUFACTURER_CODE RMKm
+              PLUGIN_CODE Mb5c
+              FORMATS VST3
+              PRODUCT_NAME "MB5"
+              IS_SYNTH FALSE
+              NEEDS_MIDI_INPUT FALSE
+              NEEDS_MIDI_OUTPUT FALSE
+              IS_MIDI_EFFECT FALSE
+              EDITOR_WANTS_KEYBOARD_FOCUS TRUE
+              COPY_PLUGIN_AFTER_BUILD FALSE
+              VST3_AUTO_MANIFEST FALSE
+              VST3_CATEGORIES "Fx" "Dynamics"
+          )
+
+          juce_generate_juce_header(MB5)
+
+          target_sources(MB5 PRIVATE MB5.cpp)
+
+          target_compile_definitions(MB5 PUBLIC
+              JUCE_WEB_BROWSER=0
+              JUCE_USE_CURL=0
+              JUCE_VST3_CAN_REPLACE_VST2=0
+          )
+
+          target_link_libraries(MB5 PRIVATE
+              juce::juce_audio_utils
+              juce::juce_dsp
+          PUBLIC
+              juce::juce_recommended_config_flags
+          )
+          '@ | Set-Content -Encoding UTF8 CMakeLists.txt
+
+      - name: Configure CMake
+        run: cmake -B build -A x64
+
+      - name: Build Release VST3
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload MB5.vst3 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MB5-VST3-Windows-x64
+          path: build/MB5_artefacts/Release/VST3/MB5.vst3
+          if-no-files-found: error
