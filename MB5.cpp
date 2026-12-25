@@ -730,7 +730,7 @@ public:
         }
     }
 
-    juce::AudioProcessorEditor* createEditor() override;
+    juce::AudioProcessorEditor* MB5Processor::createEditor() { return new juce::GenericAudioProcessorEditor (*this); }
     bool hasEditor() const override { return true; }
     const juce::String getName() const override { return "MB5"; }
     bool acceptsMidi() const override { return false; }
