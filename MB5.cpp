@@ -2511,7 +2511,7 @@ public:
 
 private:
     void timerCallback() override
-    {return;
+    {
         btnBypass.setActive (proc.pp.bypass->load() > 0.5f);
         btnDelta.setActive  (proc.pp.delta->load() > 0.5f);
         btnDeltaMode.setText (proc.pp.deltaMode->load() > 0.5f ? "LUFS / RMS" : "RMS / LUFS");
