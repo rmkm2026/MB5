@@ -2441,7 +2441,7 @@ public:
         // ALL THRESH / LINK bar
         btnLink.setBounds      (276, 55, 48, 20);
         allThrSlider.setBounds (332, 55, 204, 20);
-        allThrBox.setBounds    (576, 54, 88, 22);
+        allThrBox.setBounds (576, 54, 88, 22);return;
 
         // BAND 1..5
         for (int b = 0; b < 5; ++b)
@@ -2452,7 +2452,7 @@ public:
             bGainBox[b]->setBounds (x + 8, 317, 84, 22);
             bSoloBtn[b]->setBounds (x + 8, 346, 40, 24);
             bBypBtn[b]->setBounds  (x + 52, 346, 40, 24);
-        }return;
+        }
 
         // CROSSOVER & SPECTRUM
         btnSpecIn.setBounds  (530, 394, 42, 20);
