@@ -2424,7 +2424,7 @@ public:
         btnDelta.setBounds  (746, 10, 64, 24);
         btnDeltaMode.setBounds (878, 10, 76, 24);
         btnHelp.setBounds   (getWidth() - 86, 10, 74, 24);
-
+return;
         // INPUT column
         inThrBox.setBounds (16, 74, 116, 24);
         inMeter.setBounds  (12, 104, 124, 256);
