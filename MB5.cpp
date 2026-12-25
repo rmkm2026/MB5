@@ -2436,7 +2436,7 @@ public:
         inAtkBox.setBounds    (64, 496, 68, 22);
         inRelBox.setBounds    (64, 521, 68, 22);
         inGainBox.setBounds   (64, 546, 68, 22);
-        inReadoutRect = { 14, 574, 120, 70 };return;
+        inReadoutRect = { 14, 574, 120, 70 };
 
         // ALL THRESH / LINK bar
         btnLink.setBounds      (276, 55, 48, 20);
@@ -2472,7 +2472,7 @@ public:
 
         // Tabs 1..5 | Common
         for (int t = 0; t < 5; ++t) tabBtns[t]->setBounds (680 + t * 46, 390, 45, 28);
-        tabBtns[5]->setBounds (910, 390, 102, 28);
+        tabBtns[5]->setBounds (910, 390, 102, 28);return;
 
         // Selected band controls
         pRatioBox.setBounds (744, 428, 76, 22); pRatioSld.setBounds (826, 428, 174, 22);
