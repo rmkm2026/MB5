@@ -2411,7 +2411,7 @@ public:
     }
 
     void resized() override
-    {return;
+    {
         // Header
         btnBypass.setBounds (86, 10, 68, 24);
         btnUndo.setBounds   (162, 10, 48, 24);
