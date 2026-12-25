@@ -2441,14 +2441,14 @@ public:
         // ALL THRESH / LINK bar
         btnLink.setBounds      (276, 55, 48, 20);
         allThrSlider.setBounds (332, 55, 204, 20);
-        allThrBox.setBounds (576, 54, 88, 22);return;
+        allThrBox.setBounds (576, 54, 88, 22);
 
         // BAND 1..5
         for (int b = 0; b < 5; ++b)
         {
             const int x = 148 + b * 106;
             bThrBox[b]->setBounds  (x + 8, 110, 84, 22);
-            bMeter[b]->setBounds   (x + 4, 136, 92, 156);
+            bMeter[b]->setBounds (x + 4, 136, 92, 156);return;
             bGainBox[b]->setBounds (x + 8, 317, 84, 22);
             bSoloBtn[b]->setBounds (x + 8, 346, 40, 24);
             bBypBtn[b]->setBounds  (x + 52, 346, 40, 24);
