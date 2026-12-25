@@ -730,7 +730,7 @@ public:
         }
     }
 
-    juce::AudioProcessorEditor* MB5Processor::createEditor() { return new juce::GenericAudioProcessorEditor (*this); }
+    juce::AudioProcessorEditor* createEditor() override;
     bool hasEditor() const override { return true; }
     const juce::String getName() const override { return "MB5"; }
     bool acceptsMidi() const override { return false; }
@@ -2785,7 +2785,7 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MB5Editor)
 };
 
-juce::AudioProcessorEditor* MB5Processor::createEditor() { return new MB5Editor (*this); }
+juce::AudioProcessorEditor* MB5Processor::createEditor() { return new juce::GenericAudioProcessorEditor (*this); }
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new MB5Processor(); }
 
 /*
