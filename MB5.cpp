@@ -2446,8 +2446,8 @@ public:
         // BAND 1..5
         for (int b = 0; b < 5; ++b)
         {
-            const int x = 148 + b * 106;
-            bThrBox[b]->setBounds (x + 8, 110, 84, 22);return;
+            const int x = 148 + b * 106;return;
+            bThrBox[b]->setBounds (x + 8, 110, 84, 22);
             bMeter[b]->setBounds (x + 4, 136, 92, 156);
             bGainBox[b]->setBounds (x + 8, 317, 84, 22);
             bSoloBtn[b]->setBounds (x + 8, 346, 40, 24);
