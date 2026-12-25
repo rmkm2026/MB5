@@ -2243,7 +2243,7 @@ public:
     }
 
     void paint (juce::Graphics& g) override
-    {
+    {return;
         g.fillAll (mb5ui::kBg);
         g.setColour (juce::Colour (0xff191e26));
         g.fillRect (0, 0, getWidth(), 44);
@@ -2785,7 +2785,7 @@ private:
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (MB5Editor)
 };
 
-juce::AudioProcessorEditor* MB5Processor::createEditor() { return new juce::GenericAudioProcessorEditor (*this); }
+juce::AudioProcessorEditor* MB5Processor::createEditor() { return new MB5Editor (*this); }
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new MB5Processor(); }
 
 /*
