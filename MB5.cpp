@@ -2417,7 +2417,7 @@ public:
         btnUndo.setBounds   (162, 10, 48, 24);
         btnRedo.setBounds   (212, 10, 48, 24);
         btnReset.setBounds  (262, 10, 50, 24);
-        for (int s = 0; s < 4; ++s) if (slotBtns[s]) slotBtns[s]->setBounds (322 + s * 28, 10, 27, 24);return;
+        for (int s = 0; s < 4; ++s) if (slotBtns[s]) slotBtns[s]->setBounds (322 + s * 28, 10, 27, 24);
         btnPreset.setBounds (444, 10, 228, 24);
         btnSave.setBounds   (676, 10, 28, 24);
         btnAdd.setBounds    (706, 10, 28, 24);
@@ -2436,7 +2436,7 @@ public:
         inAtkBox.setBounds    (64, 496, 68, 22);
         inRelBox.setBounds    (64, 521, 68, 22);
         inGainBox.setBounds   (64, 546, 68, 22);
-        inReadoutRect = { 14, 574, 120, 70 };
+        inReadoutRect = { 14, 574, 120, 70 };return;
 
         // ALL THRESH / LINK bar
         btnLink.setBounds      (276, 55, 48, 20);
