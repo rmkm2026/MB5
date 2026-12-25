@@ -2244,7 +2244,7 @@ public:
     }
 
     void paint (juce::Graphics& g) override
-    {return;
+    {
         g.fillAll (mb5ui::kBg);
         g.setColour (juce::Colour (0xff191e26));
         g.fillRect (0, 0, getWidth(), 44);
