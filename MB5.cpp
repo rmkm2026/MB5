@@ -426,6 +426,7 @@ public:
         const int numCh = buffer.getNumChannels();
         const int numS  = buffer.getNumSamples();
         if (numCh == 0 || numS == 0) return;
+        if (pp.bypass == nullptr || pp.delta == nullptr || pp.tcr == nullptr || pp.rmsWin == nullptr) return;
 
         auto* chL = buffer.getWritePointer (0);
         auto* chR = numCh > 1 ? buffer.getWritePointer (1) : nullptr;
