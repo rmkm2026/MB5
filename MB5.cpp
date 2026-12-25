@@ -2417,14 +2417,14 @@ public:
         btnUndo.setBounds   (162, 10, 48, 24);
         btnRedo.setBounds   (212, 10, 48, 24);
         btnReset.setBounds  (262, 10, 50, 24);
-        for (int s = 0; s < 4; ++s) slotBtns[s]->setBounds (322 + s * 28, 10, 27, 24);
+        for (int s = 0; s < 4; ++s) if (slotBtns[s]) slotBtns[s]->setBounds (322 + s * 28, 10, 27, 24);return;
         btnPreset.setBounds (444, 10, 228, 24);
         btnSave.setBounds   (676, 10, 28, 24);
         btnAdd.setBounds    (706, 10, 28, 24);
         btnDelta.setBounds  (746, 10, 64, 24);
         btnDeltaMode.setBounds (878, 10, 76, 24);
         btnHelp.setBounds   (getWidth() - 86, 10, 74, 24);
-return;
+
         // INPUT column
         inThrBox.setBounds (16, 74, 116, 24);
         inMeter.setBounds  (12, 104, 124, 256);
