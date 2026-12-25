@@ -1969,7 +1969,7 @@ public:
         g.setColour (kMuted);
         g.setFont (monoFont (10.5f));
         g.drawText ("Inspired by Sonitus Multiband  |  1x lightweight mode", (int) x, (int) card.getBottom() - 28, (int) (w * 0.6f), 20, juce::Justification::left, false);
-        g.drawText ("MB5 v1.0.0  •  RMK Mykolaiv", (int) (x + w * 0.6f), (int) card.getBottom() - 28, (int) (w * 0.4f), 20, juce::Justification::right, false);
+        g.drawText ("MB5 v1.0.0  |  RMK Mykolaiv", (int) (x + w * 0.6f), (int) card.getBottom() - 28, (int) (w * 0.4f), 20, juce::Justification::right, false);
     }
 
     void resized() override
@@ -2406,7 +2406,7 @@ public:
         g.setColour (mb5ui::kMuted.withAlpha (0.85f));
         g.setFont (mb5ui::monoFont (9.8f));
         const juce::String srStr = juce::String (proc.currentSrHz.load() / 1000.0f, 1) + " kHz";
-        g.drawText ("MB5  •  5-BAND RMS COMPRESSOR  •  VST3 x64  •  " + srStr + "  •  INSPIRED BY SONITUS MULTIBAND",
+        g.drawText ("MB5  |  5-BAND RMS COMPRESSOR  |  VST3 x64  |  " + srStr + "  |  INSPIRED BY SONITUS MULTIBAND",
                     12, 657, 940, 22, juce::Justification::left, false);
         g.drawText ("RMK Mykolaiv", getWidth() - 150, 657, 138, 22, juce::Justification::right, false);
     }
@@ -2432,11 +2432,11 @@ public:
         inMeterModeBtn.setBounds (16, 388, 116, 22);
         btnInOn.setBounds  (16, 416, 56, 24);
         btnInAuto.setBounds(76, 416, 56, 24);
-        inTargetBox.setBounds (64, 446, 68, 22);
-        inRatioBox.setBounds  (64, 471, 68, 22);
-        inAtkBox.setBounds    (64, 496, 68, 22);
-        inRelBox.setBounds    (64, 521, 68, 22);
-        inGainBox.setBounds   (64, 546, 68, 22);
+        inTargetBox.setBounds (56, 446, 76, 22);
+        inRatioBox.setBounds  (56, 471, 76, 22);
+        inAtkBox.setBounds    (56, 496, 76, 22);
+        inRelBox.setBounds    (56, 521, 76, 22);
+        inGainBox.setBounds   (56, 546, 76, 22);
         inReadoutRect = { 14, 574, 120, 70 };
 
         // ALL THRESH / LINK bar
@@ -2500,11 +2500,11 @@ public:
         btnOutComp.setBounds (1028, 416, 38, 24);
         btnOutLimit.setBounds(1068, 416, 36, 24);
         btnOutMatch.setBounds(1106, 416, 38, 24);
-        outRatioBox.setBounds (1076, 446, 68, 22);
-        outAtkBox.setBounds   (1076, 471, 68, 22);
-        outRelBox.setBounds   (1076, 496, 68, 22);
-        outCeilBox.setBounds  (1076, 521, 68, 22);
-        outGainBox.setBounds  (1076, 546, 68, 22);
+        outRatioBox.setBounds (1068, 446, 76, 22);
+        outAtkBox.setBounds   (1068, 471, 76, 22);
+        outRelBox.setBounds   (1068, 496, 76, 22);
+        outCeilBox.setBounds  (1068, 521, 76, 22);
+        outGainBox.setBounds  (1068, 546, 76, 22);
         outReadoutRect = { 1026, 574, 120, 70 };
 
         helpOverlay.setBounds (getLocalBounds());
