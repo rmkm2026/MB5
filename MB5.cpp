@@ -2452,7 +2452,7 @@ public:
             bGainBox[b]->setBounds (x + 8, 317, 84, 22);
             bSoloBtn[b]->setBounds (x + 8, 346, 40, 24);
             bBypBtn[b]->setBounds  (x + 52, 346, 40, 24);
-        }
+        }return;
 
         // CROSSOVER & SPECTRUM
         btnSpecIn.setBounds  (530, 394, 42, 20);
@@ -2472,7 +2472,7 @@ public:
 
         // Tabs 1..5 | Common
         for (int t = 0; t < 5; ++t) tabBtns[t]->setBounds (680 + t * 46, 390, 45, 28);
-        tabBtns[5]->setBounds (910, 390, 102, 28);return;
+        tabBtns[5]->setBounds (910, 390, 102, 28);
 
         // Selected band controls
         pRatioBox.setBounds (744, 428, 76, 22); pRatioSld.setBounds (826, 428, 174, 22);
