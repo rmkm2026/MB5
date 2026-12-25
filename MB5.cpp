@@ -2444,15 +2444,15 @@ public:
         allThrBox.setBounds (576, 54, 88, 22);
 
         // BAND 1..5
-        for (int b = 0; b < 5; ++b)
-        {
+        // for (int b = 0; b < 5; ++b)
+        /* {
             const int x = 148 + b * 106;
             // if (bThrBox[b]) bThrBox[b]->setBounds (x + 8, 110, 84, 22);
             if (bMeter[b]) bMeter[b]->setBounds (x + 4, 136, 92, 156);
             if (bGainBox[b]) bGainBox[b]->setBounds (x + 8, 317, 84, 22);
             if (bSoloBtn[b]) bSoloBtn[b]->setBounds (x + 8, 346, 40, 24);
             if (bBypBtn[b]) bBypBtn[b]->setBounds (x + 52, 346, 40, 24);
-        }
+        } */
 
         // CROSSOVER & SPECTRUM
         btnSpecIn.setBounds  (530, 394, 42, 20);
