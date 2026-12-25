@@ -2198,7 +2198,11 @@ public:
         addChildComponent (helpOverlay);
 
         selectTab (1); // start on Band 2
-        startTimerHz (30);
+        juce::MessageManager::callAsync ([safeThis = juce::Component::SafePointer<MB5Editor> (this)]()
+{
+    if (safeThis != nullptr)
+        safeThis->startTimerHz (30);
+});
     }
 
     ~MB5Editor() override
