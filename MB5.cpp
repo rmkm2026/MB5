@@ -358,8 +358,8 @@ public:
         lay.add (std::make_unique<APF> (PID ("inRel", 1), "Input Release", skew (20.0f, 1000.0f, 1.0f, 0.45f), 250.0f));
         lay.add (std::make_unique<APF> (PID ("inGain", 1), "Input Gain", juce::NormalisableRange<float> (-24.0f, 24.0f, 0.1f), 0.0f));
 
-        const float dThr[5] = { -12.0f, -15.5f, -18.0f, -14.5f, -10.0f };
-        const float dRat[5] = { 2.0f, 2.8f, 2.0f, 2.0f, 2.0f };
+        const float dThr[5] = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f };
+        const float dRat[5] = { 1.0f, 1.0f, 1.0f, 1.0f, 1.0f };
         const float dKn[5]  = { 10.0f, 12.0f, 10.0f, 10.0f, 10.0f };
         for (int i = 0; i < 5; ++i)
         {
@@ -376,7 +376,7 @@ public:
         }
 
         lay.add (std::make_unique<APB> (PID ("outCompOn", 1), "Output Comp On", false));
-        lay.add (std::make_unique<APB> (PID ("outLimitOn", 1), "Output Limit On", true));
+        lay.add (std::make_unique<APB> (PID ("outLimitOn", 1), "Output Limit On", false));
         lay.add (std::make_unique<APB> (PID ("outMatch", 1), "Output Match", false));
         lay.add (std::make_unique<APF> (PID ("outThresh", 1), "Output Thresh", juce::NormalisableRange<float> (-60.0f, 0.0f, 0.1f), -12.0f));
         lay.add (std::make_unique<APF> (PID ("outRatio", 1), "Output Ratio", skew (1.0f, 20.0f, 0.1f, 0.5f), 2.0f));
@@ -767,7 +767,7 @@ public:
             if (root.hasType ("MB5_ROOT"))
             {
                 activeSlot = juce::jlimit (0, 3, (int) root.getProperty ("activeSlot", 0));
-                currentPresetName = root.getProperty ("presetName", "Default - Guitar Palm Mute").toString();
+                currentPresetName = root.getProperty ("presetName", "Default (Empty)").toString();
                 for (int i = 0; i < 4; ++i)
                 {
                     auto wrap = root.getChildWithName ("SLOT_" + juce::String (i));
@@ -1069,6 +1069,7 @@ inline juce::Font monoFont (float sz, bool bold = false)
 inline juce::String fmtDb (float v, bool sign = false)
 {
     if (v <= -90.0f) return "-Inf";
+if (std::abs (v) < 0.05f) v = 0.0f;
     return (sign && v > 0.05f ? "+" : "") + juce::String (v, 1) + " dB";
 }
 
@@ -2682,10 +2683,10 @@ private:
             closeSaveAs();
         };
         saveAsEd->onEscapeKey = [this]() { closeSaveAs(); };
-        saveAsEd->onFocusLost = [this]() { closeSaveAs(); };
-        addAndMakeVisible (*saveAsEd);
-        saveAsEd->grabKeyboardFocus();
-        saveAsEd->selectAll();
+     // saveAsEd->onFocusLost = [this]() { closeSaveAs(); };
+     addAndMakeVisible (*saveAsEd);
+     saveAsEd->grabKeyboardFocus();
+     saveAsEd->selectAll();
     }
 
     void closeSaveAs()
