@@ -767,7 +767,7 @@ public:
             if (root.hasType ("MB5_ROOT"))
             {
                 activeSlot = juce::jlimit (0, 3, (int) root.getProperty ("activeSlot", 0));
-                currentPresetName = root.getProperty ("presetName", "Default (Empty)").toString();
+                currentPresetName = root.getProperty ("presetName", "Default").toString();
                 for (int i = 0; i < 4; ++i)
                 {
                     auto wrap = root.getChildWithName ("SLOT_" + juce::String (i));
@@ -854,7 +854,7 @@ public:
 
     juce::StringArray getFactoryPresetNames() const
     {
-        return { "Default - Guitar Palm Mute", "Neutral (1:1)", "Vocal Control", "Drum Bus Glue" };
+        return { "Default" };
     }
 
     juce::StringArray getUserPresetNames() const
@@ -866,34 +866,12 @@ public:
         return names;
     }
 
-    void loadFactoryPreset (int idx)
-    {
-        resetAllParams();
-        if (idx == 0) { currentPresetName = "Default - Guitar Palm Mute"; }
-        else if (idx == 1)
-        {
-            currentPresetName = "Neutral (1:1)";
-            setParamNorm ("outLimitOn", 0.0f);
-            for (int b = 0; b < 5; ++b) { setParamNorm (mb5::bandId (b, "thresh"), 0.0f); setParamNorm (mb5::bandId (b, "ratio"), 1.0f); }
-        }
-        else if (idx == 2)
-        {
-            currentPresetName = "Vocal Control";
-            setParamNorm ("inOn", 1.0f); setParamNorm ("inAuto", 1.0f); setParamNorm ("inTarget", -18.0f);
-            setParamNorm ("xover0", 120.0f); setParamNorm ("xover1", 400.0f);
-            setParamNorm ("xover2", 2200.0f); setParamNorm ("xover3", 6500.0f);
-            const float th[5] = { -22.0f, -18.0f, -16.0f, -19.0f, -17.0f };
-            for (int b = 0; b < 5; ++b) { setParamNorm (mb5::bandId (b, "thresh"), th[b]); setParamNorm (mb5::bandId (b, "ratio"), 2.5f); }
-        }
-        else if (idx == 3)
-        {
-            currentPresetName = "Drum Bus Glue";
-            setParamNorm ("xover0", 100.0f); setParamNorm ("xover1", 300.0f);
-            setParamNorm ("xover2", 1800.0f); setParamNorm ("xover3", 5500.0f);
-            setParamNorm ("rmsWin", 60.0f);
-            for (int b = 0; b < 5; ++b) { setParamNorm (mb5::bandId (b, "thresh"), -14.0f); setParamNorm (mb5::bandId (b, "ratio"), 3.0f); setParamNorm (mb5::bandId (b, "atk"), 25.0f); setParamNorm (mb5::bandId (b, "rel"), 140.0f); }
-        }
-    }
+   void loadFactoryPreset (int /*idx*/)
+{
+    resetAllParams();
+    currentPresetName = "Default";
+}
+            
 
     bool saveUserPreset (const juce::String& name)
     {
@@ -938,7 +916,7 @@ public:
     juce::UndoManager undoManager;
     juce::AudioProcessorValueTreeState apvts;
     mb5::ParamPtrs pp;
-    juce::String currentPresetName { "Default - Guitar Palm Mute" };
+    juce::String currentPresetName { "Default" };
 
     std::atomic<bool>  uiActive { false };
     std::atomic<float> currentSrHz { 48000.0f };
@@ -2708,7 +2686,7 @@ private:
     mb5ui::FlatBtn btnRedo   { "Redo",   mb5ui::kBlueBg, mb5ui::kBlueEdge, mb5ui::kText };
     mb5ui::FlatBtn btnReset  { "Reset",  mb5ui::kBlueBg, mb5ui::kBlueEdge, mb5ui::kText };
     std::unique_ptr<mb5ui::FlatBtn> slotBtns[4];
-    mb5ui::FlatBtn btnPreset { "Default - Guitar Palm Mute  v", mb5ui::kPanel, mb5ui::kBorder, mb5ui::kText };
+    mb5ui::FlatBtn btnPreset   { "Default v", mb5ui::kPanel, mb5ui::kBorder, mb5ui::kText };
     mb5ui::FlatBtn btnSave   { "S", mb5ui::kBlueBg, mb5ui::kBlueEdge, mb5ui::kText };
     mb5ui::FlatBtn btnAdd    { "+", mb5ui::kBlueBg, mb5ui::kBlueEdge, mb5ui::kText };
     mb5ui::FlatBtn btnDelta  { "DELTA", juce::Colour (0xff3a424e), mb5ui::kMuted, juce::Colours::white };
